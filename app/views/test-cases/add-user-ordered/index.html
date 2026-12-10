@@ -1,0 +1,77 @@
+{% extends "layouts/main.html" %}
+
+{% block beforeContent %}
+  {{ govukBackLink({
+    text: "Back",
+    href: "/test-cases"
+  }) }}
+{% endblock %}
+
+{% block content %}
+  <div class="govuk-grid-row">
+    <div class="govuk-grid-column-two-thirds-from-desktop">
+
+      <form method="post">
+        {{ govukRadios({
+          name: "user",
+          fieldset: {
+            legend: {
+              html: '<span class="govuk-caption-l">4426</span> Who should be assigned to this case?',
+              isPageHeading: true,
+              classes: "govuk-fieldset__legend--l"
+            }
+          },
+          hint: {
+            text: "These users are ordered by best match."
+          },
+          items: [
+            {
+              value: "michael-chen",
+              text: "Michael Chen"
+            },
+            {
+              value: "kirsty-priest",
+              text: "Kirsty Priest"
+            },
+            {
+              value: "emily-osborn",
+              text: "Emily Osborn"
+            },
+            {
+              value: "james-okafor",
+              text: "James Okafor"
+            },
+            {
+              value: "sarah-whitfield",
+              text: "Sarah Whitfield"
+            },
+            {
+              value: "david-kowalski",
+              text: "David Kowalski"
+            },
+            {
+              value: "priya-anand",
+              text: "Priya Anand"
+            },
+            {
+              value: "thomas-reilly",
+              text: "Thomas Reilly"
+            },
+            {
+              value: "grace-adeyemi",
+              text: "Grace Adeyemi"
+            },
+            {
+              value: "robert-chen",
+              text: "Robert Chen"
+            }
+          ]
+        }) }}
+
+        {{ govukButton({
+          text: "Continue"
+        }) }}
+      </form>
+    </div>
+  </div>
+{% endblock %}
