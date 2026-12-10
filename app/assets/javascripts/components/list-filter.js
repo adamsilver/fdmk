@@ -27,8 +27,9 @@ App.ListFilter.prototype.setupTextBox = function() {
 App.ListFilter.prototype.getTextBoxHtml = function() {
   var id = this.container[0].id
   var html = ''
-  html += '<label for="' + id + '-list-filter__filter-input" class="govuk-label govuk-visually-hidde">' + this.params.textBox.label + '</label>'
-  html += '<input id="' + id + '-list-filter__filter-input" class="app-list-filter__filter-input govuk-input" type="text" aria-describedby="' + id + '-list-filter-status" aria-controls="' + id + '-items" autocomplete="off" spellcheck="false">'
+  // Deliberately visible, not visually hidden - add "govuk-visually-hidden" back if that's wanted later.
+  html += '<label for="' + id + '-list-filter__filter-input" class="govuk-label">' + this.params.textBox.label + '</label>'
+  html += '<input id="' + id + '-list-filter__filter-input" class="app-list-filter__filter-input govuk-input" type="text" aria-describedby="' + id + '-list-filter-status" autocomplete="off" spellcheck="false">'
   return html
 }
 
