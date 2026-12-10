@@ -1,0 +1,174 @@
+{% extends "layouts/main.html" %}
+
+{% block beforeContent %}
+  {{ govukBackLink({
+    text: "Back",
+    href: "/test-cases"
+  }) }}
+{% endblock %}
+
+{% block content %}
+  <div class="govuk-grid-row">
+    <div class="govuk-grid-column-two-thirds-from-desktop">
+
+      {% set hint1 %}
+        <ul class="govuk-list govuk-list--bullet">
+          <li>Skills: billing, refunds</li>
+          <li>Current workload: 10 cases</li>
+          <li>Urgent cases: 4</li>
+        </ul>
+      {% endset %}
+
+      {% set hint2 %}
+        <ul class="govuk-list govuk-list--bullet">
+          <li>Skills: technical support, account access</li>
+          <li>Current workload: 11 cases</li>
+          <li>Urgent cases: 3</li>
+        </ul>
+      {% endset %}
+
+      {% set hint3 %}
+        <ul class="govuk-list govuk-list--bullet">
+          <li>Skills: complaints, billing</li>
+          <li>Current workload: 13 cases</li>
+          <li>Urgent cases: 5</li>
+        </ul>
+      {% endset %}
+
+      {% set hint4 %}
+        <ul class="govuk-list govuk-list--bullet">
+          <li>Skills: refunds, escalations</li>
+          <li>Current workload: 9 cases</li>
+          <li>Urgent cases: 2</li>
+        </ul>
+      {% endset %}
+
+      {% set hint5 %}
+        <ul class="govuk-list govuk-list--bullet">
+          <li>Skills: account access, technical support</li>
+          <li>Current workload: 12 cases</li>
+          <li>Urgent cases: 4</li>
+        </ul>
+      {% endset %}
+
+      {% set hint6 %}
+        <ul class="govuk-list govuk-list--bullet">
+          <li>Skills: technical support, complaints</li>
+          <li>Current workload: 8 cases</li>
+          <li>Urgent cases: 2</li>
+        </ul>
+      {% endset %}
+
+      {% set hint7 %}
+        <ul class="govuk-list govuk-list--bullet">
+          <li>Skills: billing, account access</li>
+          <li>Current workload: 14 cases</li>
+          <li>Urgent cases: 5</li>
+        </ul>
+      {% endset %}
+
+      {% set hint8 %}
+        <ul class="govuk-list govuk-list--bullet">
+          <li>Skills: complaints, escalations</li>
+          <li>Current workload: 7 cases</li>
+          <li>Urgent cases: 1</li>
+        </ul>
+      {% endset %}
+
+      {% set hint9 %}
+        <ul class="govuk-list govuk-list--bullet">
+          <li>Skills: refunds, complaints</li>
+          <li>Current workload: 10 cases</li>
+          <li>Urgent cases: 3</li>
+        </ul>
+      {% endset %}
+
+      {% set hint10 %}
+        <ul class="govuk-list govuk-list--bullet">
+          <li>Skills: account access, billing</li>
+          <li>Current workload: 11 cases</li>
+          <li>Urgent cases: 3</li>
+        </ul>
+      {% endset %}
+
+      <form method="post">
+        {{ govukRadios({
+          name: "user",
+          fieldset: {
+            legend: {
+              html: '<span class="govuk-caption-l">4426</span> Who should be assigned to this case?',
+              isPageHeading: true,
+              classes: "govuk-fieldset__legend--l"
+            }
+          },
+          items: [
+            {
+              value: "michael-chen",
+              text: "Michael Chen (best match)",
+              label: { classes: "govuk-label--s" },
+              hint: { html: hint1 }
+            },
+            {
+              value: "kirsty-priest",
+              text: "Kirsty Priest",
+              label: { classes: "govuk-label--s" },
+              hint: { html: hint2 }
+            },
+            {
+              value: "emily-osborn",
+              text: "Emily Osborn",
+              label: { classes: "govuk-label--s" },
+              hint: { html: hint3 }
+            },
+            {
+              value: "james-okafor",
+              text: "James Okafor",
+              label: { classes: "govuk-label--s" },
+              hint: { html: hint4 }
+            },
+            {
+              value: "sarah-whitfield",
+              text: "Sarah Whitfield",
+              label: { classes: "govuk-label--s" },
+              hint: { html: hint5 }
+            },
+            {
+              value: "david-kowalski",
+              text: "David Kowalski",
+              label: { classes: "govuk-label--s" },
+              hint: { html: hint6 }
+            },
+            {
+              value: "priya-anand",
+              text: "Priya Anand",
+              label: { classes: "govuk-label--s" },
+              hint: { html: hint7 }
+            },
+            {
+              value: "thomas-reilly",
+              text: "Thomas Reilly",
+              label: { classes: "govuk-label--s" },
+              hint: { html: hint8 }
+            },
+            {
+              value: "grace-adeyemi",
+              text: "Grace Adeyemi",
+              label: { classes: "govuk-label--s" },
+              hint: { html: hint9 }
+            },
+            {
+              value: "robert-chen",
+              text: "Robert Chen",
+              label: { classes: "govuk-label--s" },
+              hint: { html: hint10 }
+            }
+          ]
+        }) }}
+
+        {{ govukButton({
+          text: "Continue"
+        }) }}
+      </form>
+    </div>
+  </div>
+{% endblock %}

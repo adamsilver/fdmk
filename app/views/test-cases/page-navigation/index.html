@@ -1,0 +1,77 @@
+{% extends "layouts/main.html" %}
+
+{% set pageName = "Page navigation test" %}
+
+{% block content %}
+  <div class="govuk-grid-row">
+    <div class="govuk-grid-column-two-thirds-from-desktop" id="page-content">
+
+      <h1 class="govuk-heading-l">Page 1</h1>
+
+      {{ govukCharacterCount({
+        name: "blah",
+        id: "blah",
+        label: {
+          text: "yay",
+          isPageHeading: false,
+          classes: "govuk-label--m"
+        },
+        hint: {
+          text: "Hint text"
+        },
+        maxlength: 200,
+        value: data.blah
+      }) }}
+
+      <p class="govuk-body"><a class="govuk-link" href="#" id="fake-nav-link">Go to page 2</a></p>
+
+    </div>
+  </div>
+
+  <div id="live-region" aria-live="polite" class="govuk-visually-hidden"></div>
+{% endblock %}
+
+{% block pageScripts %}
+  {{ super() }}
+  <script>
+    function announceToScreenReader(message) {
+      // console.log('BOOM1')
+      var liveRegion = document.getElementById('live-region');
+
+      // Delay the actual update so it's not competing with whatever else
+      // just happened in this tick (content swap, focus move, etc).
+      window.setTimeout(function () {
+        // 1. Create a brand new text node or element
+        var newMessageNode = document.createElement('div');
+        newMessageNode.textContent = message;
+
+        // 2. Append it safely without destroying the container
+        liveRegion.appendChild(newMessageNode);
+
+        // 3. Clean up older entries later so the DOM doesn't get cluttered,
+        // giving VoiceOver plenty of time (e.g., 1 second) to read it first.
+        window.setTimeout(function () {
+          if (newMessageNode.parentNode === liveRegion) {
+            liveRegion.removeChild(newMessageNode);
+          }
+        }, 1000);
+      }, 100);
+    }
+
+    document.getElementById('fake-nav-link').addEventListener('click', function (event) {
+      event.preventDefault();
+
+      document.getElementById('page-content').innerHTML =
+        '<h1 class="govuk-heading-l">Page 2x</h1>' +
+        '<p class="govuk-body">This content was swapped in by JavaScript, with no real page load.</p>' +
+        '<p class="govuk-body"><a class="govuk-link" href="/test-cases/page-navigation">Back to page 1</a></p>';
+
+      announceToScreenReader('Page 2');
+
+      if (!document.body.hasAttribute('tabindex')) {
+        document.body.setAttribute('tabindex', '-1');
+      }
+      document.body.focus();
+    });
+  </script>
+{% endblock %}
